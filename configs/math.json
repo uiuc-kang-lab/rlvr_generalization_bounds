@@ -1,0 +1,42 @@
+{
+  "domain": "math",
+  "extends": "base.json",
+
+  "teacher": {
+    "lr_final": 1e-5,
+    "reward_type": "binary",
+    "reward_range": [0, 1],
+    "verifier": "math_verify_sympy",
+    "verifier_timeout_sec": 30
+  },
+
+  "student": {
+    "reward_type": "binary",
+    "reward_range": [0, 1]
+  },
+
+  "data": {
+    "curation_script": "SkyRL/examples/train/eurus_rl_math/eurus_rl_math_fixed_dataset.py",
+    "hf_source": "uiuc-kang-lab/RLVR-Eurus-2-Math-Fixed",
+    "filter": {"ability": "math"},
+    "n_train_target": 456285,
+    "m_train_for_bound": 456285,
+    "out_train": "data/math/train.parquet",
+    "out_eval":  "data/math/eval.parquet"
+  },
+
+  "rollouts": {
+    "multi_turn": false
+  },
+
+  "training_launchers": {
+    "teacher": "tinker-cookbook/scripts/eurus_math_qwen3_5_4b_tinker.sh",
+    "student_opd": "SkyRL/examples/train/eurus_rl_math/run_eurus_rl_math_tinylora_opd.sh",
+    "student_direct_rlvr": "SkyRL/examples/train/eurus_rl_math/run_eurus_rl_math_tinylora.sh"
+  },
+
+  "eval_launcher": "SkyRL/examples/train/eurus_rl_math/eval_checkpoint.py",
+
+  "expected_C_h_q5_bits": 7726,
+  "default_adapter_q5": "models/math/Qwen3.5-4B_TinyLoRA_OPD_q5.safetensors"
+}

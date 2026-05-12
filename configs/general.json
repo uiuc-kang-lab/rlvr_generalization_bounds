@@ -1,0 +1,51 @@
+{
+  "domain": "general",
+  "extends": "base.json",
+
+  "teacher": {
+    "lr_final": 1e-5,
+    "reward_type": "binary",
+    "reward_range": [0, 1],
+    "verifier": "math_verify_boxed",
+    "verifier_timeout_sec": 30
+  },
+
+  "student": {
+    "reward_type": "binary",
+    "reward_range": [0, 1]
+  },
+
+  "data": {
+    "curation_script": "SkyRL/examples/train/mix_general/download_datasets.py",
+    "hf_sources": [
+      "cais/mmlu",
+      "lucasmccabe/logiqa",
+      "GBaker/MedQA-USMLE-4-options",
+      "ceval/ceval-exam",
+      "allenai/ai2_arc",
+      "nguha/legalbench",
+      "TIGER-Lab/WebInstruct-verified"
+    ],
+    "filter": "math_subset_excluded",
+    "legalbench_local_prompts": "SkyRL/examples/train/mix_general/legalbench_prompts/",
+    "n_train_target": 438908,
+    "m_train_for_bound": 438908,
+    "out_train": "data/general/train.parquet",
+    "out_eval":  "data/general/eval.parquet"
+  },
+
+  "rollouts": {
+    "multi_turn": false
+  },
+
+  "training_launchers": {
+    "_comment": "No native general teacher launcher in tinker-cookbook/scripts; the wrapper synthesizes one by analogy with mix_code_qwen3_5_4b_tinker.sh",
+    "teacher": "tinker-cookbook/scripts/mix_general_qwen3_5_4b_tinker.sh",
+    "student_opd": "SkyRL/examples/train/mix_general/run_opd.sh"
+  },
+
+  "eval_launcher": "SkyRL/examples/train/mix_general/eval_teacher.py",
+
+  "expected_C_h_q5_bits": 3710,
+  "default_adapter_q5": "models/general/Qwen3.5-4B_TinyLoRA_OPD_q5.safetensors"
+}

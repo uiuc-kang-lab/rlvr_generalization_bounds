@@ -1,0 +1,67 @@
+{
+  "_comment": "Hyperparameters shared across all four domains. Per-domain JSONs override only what differs. Source: appendix/hyperparameters.tex Table 1 in the paper.",
+  "base_model": "Qwen/Qwen3.5-4B",
+
+  "teacher": {
+    "adapter_type": "lora",
+    "rank": 64,
+    "optimizer": "adam",
+    "adam_betas": [0.9, 0.95],
+    "adam_eps": 1e-8,
+    "lr_search_grid": [1e-5, 5e-5, 1e-4],
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "training_steps": 200,
+    "batch_size_groups": 64,
+    "policy_loss": "importance_sampling",
+    "group_size": 8,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_generation_length": 4096,
+    "inference_engine": "tinker_default",
+    "seed": 0
+  },
+
+  "student": {
+    "adapter_type": "tinylora",
+    "svd_rank": 16,
+    "num_coefficients": 16,
+    "target_modules": "all_linear",
+    "optimizer": "adamw",
+    "lr_search_grid": [1e-5, 5e-5, 1e-4],
+    "lr_final": 1e-4,
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "training_steps": 200,
+    "batch_size_groups": 64,
+    "reward": "per_token_kl_to_teacher",
+    "policy_loss": "importance_sampling",
+    "group_size": 8,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_generation_length": 4096,
+    "inference_engine": "vllm",
+    "seed": 0
+  },
+
+  "evaluation": {
+    "m_prime": 4096,
+    "n": 64,
+    "delta": 0.05,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_generation_length": 4096
+  },
+
+  "quantization": {
+    "k_grid": [2, 3, 4, 5, 6, 7, 8, 16, 32, 64],
+    "k_reported": 5,
+    "codebook": "global_per_h",
+    "codebook_precision_bits": 16,
+    "encoding": "krichevsky_trofimov_arithmetic",
+    "selection_overhead_bits": 4
+  }
+}

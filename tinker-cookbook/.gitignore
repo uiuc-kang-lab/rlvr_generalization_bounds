@@ -1,0 +1,7 @@
+**/__pycache__
+tinker_cookbook/_version.py
+.DS_Store
+.env
+.env.*
+.venv
+uv.lock

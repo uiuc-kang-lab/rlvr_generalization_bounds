@@ -1,0 +1,46 @@
+{
+  "domain": "sql",
+  "extends": "base.json",
+
+  "teacher": {
+    "lr_final": 1e-4,
+    "reward_type": "trilevel",
+    "reward_range": [-1, 1],
+    "verifier": "sql_resultset_match",
+    "verifier_timeout_sec": 30
+  },
+
+  "student": {
+    "reward_type": "trilevel",
+    "reward_range": [-1, 1],
+    "_comment": "Note that the corresponding bound uses Delta=2 (not 1) since rewards are tri-level."
+  },
+
+  "data": {
+    "curation_script": "SkyRL/examples/train/synsql/download_data.py",
+    "hf_source": "seeklhy/SynSQL-2.5M",
+    "requires_local_clone": true,
+    "n_train_target": 2544390,
+    "m_train_for_bound": 2544390,
+    "n_databases": 16583,
+    "out_train": "data/sql/train.parquet",
+    "out_eval":  "data/sql/eval.parquet",
+    "databases_dir": "data/sql/databases/"
+  },
+
+  "rollouts": {
+    "multi_turn": true,
+    "max_turns": 5,
+    "tool": "execute_sql"
+  },
+
+  "training_launchers": {
+    "teacher": "tinker-cookbook/scripts/synsql_qwen3_5_4b_tinker.sh",
+    "student_opd": "SkyRL/examples/train/synsql/run_opd.sh"
+  },
+
+  "eval_launcher": "SkyRL/examples/train/synsql/eval_teacher.py",
+
+  "expected_C_h_q5_bits": 7987,
+  "default_adapter_q5": "models/sql/Qwen3.5-4B_TinyLoRA_OPD_q5.safetensors"
+}

@@ -1,0 +1,41 @@
+{
+  "domain": "code",
+  "extends": "base.json",
+
+  "teacher": {
+    "lr_final": 1e-5,
+    "reward_type": "binary",
+    "reward_range": [0, 1],
+    "verifier": "pytest_sandbox",
+    "verifier_timeout_sec": 30
+  },
+
+  "student": {
+    "reward_type": "binary",
+    "reward_range": [0, 1]
+  },
+
+  "data": {
+    "curation_script": "SkyRL/examples/train/mix_code/download_data.py",
+    "hf_sources": ["PRIME-RL/Eurus-2-RL-Data", "KodCode/KodCode-V1"],
+    "kodcode_exclude_indices": "SkyRL/examples/train/mix_code/kodcode_excluded_indices.json",
+    "n_train_target": 504885,
+    "m_train_for_bound": 504885,
+    "out_train": "data/code/train.parquet",
+    "out_eval":  "data/code/eval.parquet"
+  },
+
+  "rollouts": {
+    "multi_turn": false
+  },
+
+  "training_launchers": {
+    "teacher": "tinker-cookbook/scripts/mix_code_qwen3_5_4b_tinker.sh",
+    "student_opd": "SkyRL/examples/train/mix_code/run_opd.sh"
+  },
+
+  "eval_launcher": "SkyRL/examples/train/mix_code/code_eval.py",
+
+  "expected_C_h_q5_bits": 3426,
+  "default_adapter_q5": "models/code/Qwen3.5-4B_TinyLoRA_OPD_q5.safetensors"
+}
